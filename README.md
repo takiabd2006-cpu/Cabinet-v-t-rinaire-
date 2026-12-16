@@ -1,44 +1,52 @@
-# Cabinet Vétérinaire Batna – site web premium
+# Cabinet Vétérinaire – site vitrine
 
-Site vitrine multilingue (français, arabe, anglais) construit avec React + Vite.
+Site vitrine React + Vite, responsive et multilingue (français, arabe, anglais).
 
-## Prérequis
-- Node.js version LTS (18 ou plus récent recommandé)
-- npm
+## 1. Prérequis
+- Windows 10/11
+- Node.js LTS installé
+- Internet lors de la première installation des dépendances
 
-## Installation et lancement
-Dans le dossier du projet :
+## 2. Lancer le site sur votre ordinateur
+1. Décompressez le ZIP.
+2. Ouvrez le dossier `cabinet-veterinaire`.
+3. Dans ce dossier, cliquez dans la barre d'adresse de l'Explorateur, tapez `cmd`, puis Entrée.
+4. Exécutez :
+   ```bash
+   npm install
+   npm run dev
+   ```
+5. Ouvrez l'adresse locale affichée par Vite, généralement `http://localhost:5173`.
 
-```bash
-npm install
-npm run dev
-```
+Pour arrêter le serveur : `Ctrl + C`.
 
-Ouvrez ensuite l'adresse locale indiquée par Vite (généralement http://localhost:5173).
+## 3. Informations à compléter
+Ouvrez `src/config.js` et remplacez les champs vides par les coordonnées exactes :
+- `phone`
+- `whatsapp` (format international, chiffres seulement, sans +)
+- `facebook`
+- `instagram`
+- `maps`
+- `googleReviews`
 
-## Vérifier la version de production
+Ne laissez pas de faux numéro ou de faux lien. Le formulaire WhatsApp fonctionne dès que `whatsapp` est renseigné.
 
+## 4. Ajouter les photos
+Placez vos images dans `src/assets/images/`. Les emplacements visuels actuels sont des placeholders. Pour afficher les vraies photos, il faudra ensuite remplacer les blocs `photo-placeholder` dans `src/App.jsx` par des balises `<img>` pointant vers vos fichiers.
+
+## 5. Vérifier la version de production
 ```bash
 npm run build
 npm run preview
 ```
 
-Le dossier `dist` contient le site prêt à être déployé.
+Le dossier final généré est `dist/`.
 
-## Personnaliser les informations
-Modifiez `src/config.js` : nom, téléphone, WhatsApp, adresse, horaires, liens Facebook/Instagram et lien des avis Google.
+## 6. Publication
+Le projet n'est pas publié automatiquement. Vous pouvez d'abord le tester localement. Avant toute mise en ligne, complétez les coordonnées, les liens sociaux, l'adresse précise et les photos officielles.
 
-Les photos du vétérinaire et des animaux sont volontairement laissées vides. Les zones de galerie sont des emplacements réservés.
 
-## Déploiement sur Vercel
-1. Envoyez le dossier du projet sur un dépôt GitHub.
-2. Dans Vercel, importez le dépôt.
-3. Framework : Vite (détection automatique).
-4. Build command : `npm run build`.
-5. Output directory : `dist`.
-6. Déployez.
+## Galerie de photos
+Placez les trois photos dans `public/images/` avec les noms `chat-1.jpg`, `chat-2.jpg` et `chat-3.jpg`. La première apparaît également dans la section d’accueil.
 
-## Notes
-- Le formulaire de rendez-vous ouvre WhatsApp avec un message prérempli. Le client doit encore appuyer sur Envoyer dans WhatsApp.
-- Les liens Facebook et Instagram restent masqués tant qu'ils ne sont pas renseignés.
-- Le site ne contient pas de panneau d'administration ni de base de données.
+Les liens Facebook, Instagram, l’adresse e-mail, le téléphone, WhatsApp et la localisation Google Maps sont déjà renseignés dans `src/config.js`.
